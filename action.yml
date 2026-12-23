@@ -1,0 +1,115 @@
+name: "RemMap MCP Monitor"
+description: "Synthetic uptime and health checks for MCP servers (Streamable HTTP): initialize handshake, tools/list, optional read-only tools/call, JSON assertions and latency limits."
+author: "RemMap"
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  url:
+    description: "MCP server endpoint URL (http or https). Use this or config."
+    required: false
+    default: ""
+  config:
+    description: "Path to a config file listing several servers (for example mcp-monitor.json)."
+    required: false
+    default: ""
+  expect-tool:
+    description: "Comma-separated tool names that must be listed by tools/list."
+    required: false
+    default: ""
+  call-tool:
+    description: "Optional read-only tool to call after tools/list."
+    required: false
+    default: ""
+  call-args:
+    description: "JSON object of arguments for call-tool."
+    required: false
+    default: ""
+  assert-json-path:
+    description: "JSON path that must exist in the checked response, for example result.content[0].text."
+    required: false
+    default: ""
+  assert-equals:
+    description: "Expected value at assert-json-path (or of the whole response)."
+    required: false
+    default: ""
+  assert-contains:
+    description: "Text that must appear in the value at assert-json-path (or in the whole response)."
+    required: false
+    default: ""
+  assert-not-error:
+    description: "Fail when the checked response is a JSON-RPC error or has isError=true (true/false)."
+    required: false
+    default: "false"
+  max-latency-ms:
+    description: "Mark a server degraded when the whole probe takes longer than this many milliseconds."
+    required: false
+    default: ""
+  timeout-ms:
+    description: "Per-request timeout in milliseconds."
+    required: false
+    default: "10000"
+  headers:
+    description: "Extra request headers, one 'Name: value' per line. Use 'Authorization: env:MCP_TOKEN' with MCP_TOKEN set from a secret."
+    required: false
+    default: ""
+  auth-token:
+    description: "Optional bearer token sent as the Authorization header. Pass it from a secret."
+    required: false
+    default: ""
+  webhook-url:
+    description: "Optional alert webhook (Slack, Discord or generic JSON) called when any server is not healthy. Pass it from a secret."
+    required: false
+    default: ""
+  allow-localhost:
+    description: "Allow loopback targets, for testing a server started inside the same workflow (true/false)."
+    required: false
+    default: "false"
+  format:
+    description: "Report format: text, json or markdown."
+    required: false
+    default: "markdown"
+  report-file:
+    description: "Where to write the report (added to the job summary when format is markdown)."
+    required: false
+    default: "mcp-monitor-report.md"
+  fail-on-unhealthy:
+    description: "Fail the job when a server is degraded or failed (true). When false, only report."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Overall status: healthy, degraded, failed or error."
+    value: ${{ steps.run.outputs.status }}
+  report-file:
+    description: "Path of the report written by this run."
+    value: ${{ steps.run.outputs.report-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: run
+      shell: bash
+      env:
+        MM_URL: ${{ inputs.url }}
+        MM_CONFIG: ${{ inputs.config }}
+        MM_EXPECT_TOOL: ${{ inputs.expect-tool }}
+        MM_CALL_TOOL: ${{ inputs.call-tool }}
+        MM_CALL_ARGS: ${{ inputs.call-args }}
+        MM_ASSERT_JSON_PATH: ${{ inputs.assert-json-path }}
+        MM_ASSERT_EQUALS: ${{ inputs.assert-equals }}
+        MM_ASSERT_CONTAINS: ${{ inputs.assert-contains }}
+        MM_ASSERT_NOT_ERROR: ${{ inputs.assert-not-error }}
+        MM_MAX_LATENCY_MS: ${{ inputs.max-latency-ms }}
+        MM_TIMEOUT_MS: ${{ inputs.timeout-ms }}
+        MM_HEADERS: ${{ inputs.headers }}
+        MM_AUTH_TOKEN: ${{ inputs.auth-token }}
+        MM_WEBHOOK_URL: ${{ inputs.webhook-url }}
+        MM_ALLOW_LOCALHOST: ${{ inputs.allow-localhost }}
+        MM_FORMAT: ${{ inputs.format }}
+        MM_REPORT_FILE: ${{ inputs.report-file }}
+        MM_FAIL_ON_UNHEALTHY: ${{ inputs.fail-on-unhealthy }}
+        MM_ACTION_PATH: ${{ github.action_path }}
+      run: bash "$MM_ACTION_PATH/scripts/action-run.sh"
