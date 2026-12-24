@@ -1,5 +1,10 @@
 # RemMap MCP Monitor
 
+[![CI](https://github.com/remmapai/remmap-mcp-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-mcp-monitor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![RemMap](https://img.shields.io/badge/RemMap-remmap.com%2Ftools-0b7285.svg)](https://remmap.com/tools)
+
+**More from RemMap:** [Tools](https://remmap.com/tools) · [Threat feed](https://remmap.com/threats) · [Crosswalk drift report](https://remmap.com/reports/crosswalk-drift) · [remmap.com](https://remmap.com)
 Synthetic monitoring and uptime checks for [Model Context Protocol](https://modelcontextprotocol.io) servers that use Streamable HTTP (JSON-RPC 2.0). Run it from the command line, from cron, or on a schedule in GitHub Actions. It is a zero-dependency Python 3.10+ tool, and every check runs on your own machine or runner, so no hosted monitoring service is needed.
 
 Each check:
@@ -152,7 +157,7 @@ jobs:
           MCP_TOKEN: ${{ secrets.MCP_TOKEN }}
 ```
 
-A ready-to-copy workflow is in [`.github/workflows/example-scheduled-monitor.yml`](.github/workflows/example-scheduled-monitor.yml). Scheduled workflows only run on the default branch, and GitHub may delay or skip schedules during periods of high load.
+A ready-to-copy workflow is in [`examples/scheduled-monitor.yml`](examples/scheduled-monitor.yml). Scheduled workflows only run on the default branch, and GitHub may delay or skip schedules during periods of high load.
 
 ### Action inputs
 
