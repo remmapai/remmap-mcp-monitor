@@ -1,3 +1,15 @@
+> **Archived — Consolidated into Flagship [remmapai/remmap](https://github.com/remmapai/remmap) (`v0.12.0+`)**
+>
+> Full rule parity (MMON001-MMON006) now ships directly inside flagship **RemMap** under the modular `ai-security` module via `remmap mcp-monitor` (plus unified `remmap scan` and MCP server tools).
+>
+> Install flagship RemMap instead:
+> ```bash
+> pip install remmap
+> remmap mcp-monitor .
+> ```
+
+---
+
 # RemMap MCP Monitor
 
 [![CI](https://github.com/remmapai/remmap-mcp-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-mcp-monitor/actions/workflows/ci.yml)
